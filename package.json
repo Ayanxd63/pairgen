@@ -1,0 +1,11 @@
+{
+  "name": "pairgen",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pino": "^9.0.0",
+    "@whiskeysockets/baileys": "latest"
+  }
+}
