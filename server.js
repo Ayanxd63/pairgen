@@ -77,7 +77,8 @@ async function pair(number) {
 
   await connect()
   setTimeout(() => { if (!finished) fs.rmSync(dir, { recursive: true, force: true }) }, 5 * 60 * 1000)
-  return codeP
+  // FIX: agar WhatsApp 90s mein code na de to page latka na rahe — error dikhao
+    return Promise.race([codeP, new Promise((r) => setTimeout(( => r('ERROR: Timeout — WhatsApp se connection/code nahi mila. Dobara try karo.'), 90000))])
 }
 
 app.get('/', (req, res) => res.send(page()))
